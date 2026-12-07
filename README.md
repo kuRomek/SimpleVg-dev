@@ -10,7 +10,7 @@ This is a simple plugin implementing elements such as DI, reactive values, diffe
 ## Download through upm
 https://github.com/kuRomek/SimpleVg.git?path=Packages/com.kuromek.simplevg
 
-After installation you will need to import Context.unitypackage in the package folder.
+After installation you will need to import Context.unitypackage located in the package folder.
 
 ## Sounds were generated on
 https://sfxr.me/
