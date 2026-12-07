@@ -7,6 +7,11 @@ public class SimpleDI
     private readonly Dictionary<Type, object> _container = new();
     private readonly List<IUpdatable> _updatables = new();
 
+    public SimpleDI()
+    {
+        ObjectFactory.AttachContainer(this);
+    }
+
     public void Register<T>(T instance)
     {
         _container[typeof(T)] = instance;

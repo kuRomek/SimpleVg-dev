@@ -69,6 +69,7 @@ Packages/com.kuromek.simplevg/Runtime/
   Installer.cs
   IUpdatable.cs
   Model.cs
+  ObjectFactory.cs
   Presenter.cs
   View.cs
  Debug/DebugUtils.cs
