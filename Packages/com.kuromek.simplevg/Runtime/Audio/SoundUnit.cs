@@ -8,5 +8,6 @@ namespace kuRomek.SimpleVG
     {
         public AudioClip SoundClip;
         public Vector2 PitchRange;
+        [Range(0f, 1f)] public float Volume;
     }
 }

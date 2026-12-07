@@ -758,10 +758,13 @@ MonoBehaviour:
   _soundUnits:
   - SoundClip: {fileID: 8300000, guid: bdb8f8afd6cbddb308b4a9a45556e205, type: 3}
     PitchRange: {x: 0.9, y: 1.1}
+    Volume: 1
   - SoundClip: {fileID: 8300000, guid: 8dde976dead119007b49bc8967e4cebb, type: 3}
     PitchRange: {x: 0.9, y: 1.1}
+    Volume: 1
   - SoundClip: {fileID: 8300000, guid: ef362e2a166661a28b32ebee7af58f73, type: 3}
     PitchRange: {x: 0.9, y: 1.1}
+    Volume: 1
 --- !u!114 &609208767
 MonoBehaviour:
   m_ObjectHideFlags: 0

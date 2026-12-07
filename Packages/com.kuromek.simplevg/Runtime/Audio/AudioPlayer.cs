@@ -43,7 +43,7 @@ namespace kuRomek.SimpleVG
             _instance.SetVolumeInternal(audioTrack, Mathf.Clamp01(linearVolume));
         }
 
-        public static void PlaySoundEffect(SoundUnit soundEffect, Vector3 position)
+        public static void PlaySoundEffect(SoundUnit soundEffect, Vector3? position = null)
         {
             _instance.PlaySoundEffectInternal(soundEffect, position).Forget();
         }
@@ -58,13 +58,19 @@ namespace kuRomek.SimpleVG
             _audioMixer.SetFloat(audioTrack.ToString(), volume == 0f ? -80f : Mathf.Log10(volume) * 20f);
         }
 
-        private async UniTaskVoid PlaySoundEffectInternal(SoundUnit soundEffect, Vector3 position)
+        private async UniTaskVoid PlaySoundEffectInternal(SoundUnit soundEffect, Vector3? position = null)
         {
             AudioSource audioSource = _soundAudioSourcePool.Get();
+            audioSource.volume = soundEffect.Volume;
             audioSource.pitch = Random.Range(soundEffect.PitchRange.x, soundEffect.PitchRange.y);
-            audioSource.transform.position = position;
-            audioSource.spatialBlend = 1f;
-            audioSource.minDistance = 4f;
+
+            if (position is Vector3 value)
+            {
+                audioSource.transform.position = value;
+                audioSource.spatialBlend = 1f;
+                audioSource.minDistance = 4f;
+            }
+
             audioSource.PlayOneShot(soundEffect.SoundClip);
 
             await UniTask.WaitWhile(() => audioSource != null && audioSource.isPlaying);
