@@ -1,6 +1,6 @@
 # SimpleVg
 
-This is a simple plugin implementing elements such as DI, reactive values, different services (configs, input, audio management etc.) It also includes basic structure elements for Model View Presenter architectural pattern.
+This is a simple Unity plugin implementing elements such as DI, reactive values, different services (configs, input, audio management etc.) It also includes basic structure elements for Model View Presenter architectural pattern.
 
 ## Dependencies
 - UniTask: https://github.com/Cysharp/UniTask.git?path=src/UniTask/Assets/Plugins/UniTask
