@@ -1,23 +1,26 @@
 using System;
 
-public class RV<T>
+namespace kuRomek.SimpleVG
 {
-    private T _value;
-
-    public RV(T value)
+    public class RV<T>
     {
-        _value = value;
-    }
+        private T _value;
 
-    public event Action<T> Changed;
-
-    public T Value
-    {
-        get => _value;
-        set
+        public RV(T value)
         {
             _value = value;
-            Changed?.Invoke(_value);
+        }
+
+        public event Action<T> Changed;
+
+        public T Value
+        {
+            get => _value;
+            set
+            {
+                _value = value;
+                Changed?.Invoke(_value);
+            }
         }
     }
 }
