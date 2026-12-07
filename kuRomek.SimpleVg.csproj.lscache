@@ -61,11 +61,9 @@ Packages/com.kuromek.simplevg/Runtime/
   MusicUnit.cs
   SoundUnit.cs
  Context/
-  DI/
-   InjectAttribute.cs
-   SimpleDI.cs
-  Reactive/RV.cs
   ContextLoaderInternal.cs
+  IFixedUpdatable.cs
+  ILateUpdatable.cs
   Installer.cs
   IUpdatable.cs
   Model.cs
@@ -73,11 +71,12 @@ Packages/com.kuromek.simplevg/Runtime/
   Presenter.cs
   View.cs
  Debug/DebugUtils.cs
+ DI/SimpleDI.cs
  Input/InputController.cs
  Misc/
   EventSystemInstaller.cs
   GlobalVolumeInstaller.cs
- Test/TestConfigScriptable.cs
+ Reactive/RV.cs
  Utils/Utils.cs
 Temp/obj/kuRomek.SimpleVg/.NETStandard,Version=v2.1.AssemblyAttributes.cs
 
@@ -384,9 +383,7 @@ Library/
   UniTask.dll
   UnityEditor.UI.dll
   UnityEngine.UI.dll
-Temp/bin/Debug/
- kuRomek.SimpleVg.Input.dll
- kuRomek.SimpleVG.Keys.dll
+Temp/bin/Debug/kuRomek.SimpleVg.Input.dll
 
 [analyzerReferences]
 ../
@@ -402,7 +399,6 @@ Temp/obj/kuRomek.SimpleVg/kuRomek.SimpleVg.GeneratedMSBuildEditorConfig.editorco
 
 [projectReferences]
 kuRomek.SimpleVg.Input.csproj
-kuRomek.SimpleVG.Keys.csproj
 
 [capabilities]
 EnableOnDemandExcludedFolderLoading

@@ -1,21 +1,26 @@
 using UnityEngine;
 
-public static class ObjectFactory
+namespace kuRomek.SimpleVG
 {
-    private static SimpleDI _container;
-
-    public static void AttachContainer(SimpleDI container)
+    public static class ObjectFactory
     {
-        _container = container;
-    }
+        private static SimpleDI _container;
 
-    public static T Create<T>(T prefab, Vector3 position, Quaternion rotation = default, Transform parent = null)
-        where T : MonoBehaviour
-    {
-        T instance = Object.Instantiate(prefab, position, rotation, parent);
+        public static void AttachContainer(SimpleDI container)
+        {
+            _container = container;
+        }
 
-        _container.InjectConstructors(instance);
+        public static T Create<T>(T prefab, Vector3 position, Quaternion rotation = default, Transform parent = null)
+            where T : MonoBehaviour
+        {
+            return Inject(Object.Instantiate(prefab, position, rotation, parent));
+        }
 
-        return instance;
+        public static T Inject<T>(T @object) where T : class
+        {
+            _container.InjectConstructors(@object);
+            return @object;
+        }
     }
 }

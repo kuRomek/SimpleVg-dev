@@ -2,5 +2,4 @@
   <Project Path="Assembly-CSharp.csproj" />
   <Project Path="kuRomek.SimpleVg.csproj" />
   <Project Path="kuRomek.SimpleVg.Input.csproj" />
-  <Project Path="kuRomek.SimpleVG.Keys.csproj" />
 </Solution>

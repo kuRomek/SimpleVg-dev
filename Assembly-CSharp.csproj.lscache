@@ -53,11 +53,19 @@ TemporaryDependencyNodeTargetIdentifier=netstandard2.1
 /warnaserror+:NU1605
 
 [sourceFiles]
-Assets/Source/Context/
+Assets/Source/
  Configs/
   Configs.cs
   ConfigsInstaller.cs
- ContextLoader.cs
+ Context/
+  ContextLoader.cs
+  Root.cs
+ Test/
+  Enemy.cs
+  EnemyPresenter.cs
+  EnemyView.cs
+  SpawnTestSystem.cs
+  TestConfig.cs
 Temp/obj/Assembly-CSharp/.NETStandard,Version=v2.1.AssemblyAttributes.cs
 
 [metadataReferences]
@@ -403,7 +411,6 @@ Library/
 Temp/bin/Debug/
  kuRomek.SimpleVg.dll
  kuRomek.SimpleVg.Input.dll
- kuRomek.SimpleVG.Keys.dll
 
 [analyzerReferences]
 ../
@@ -420,7 +427,6 @@ Temp/obj/Assembly-CSharp/Assembly-CSharp.GeneratedMSBuildEditorConfig.editorconf
 [projectReferences]
 kuRomek.SimpleVg.csproj
 kuRomek.SimpleVg.Input.csproj
-kuRomek.SimpleVG.Keys.csproj
 
 [capabilities]
 EnableOnDemandExcludedFolderLoading

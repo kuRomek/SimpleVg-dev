@@ -1,10 +1,10 @@
 {
   "name": "com.kuromek.simplevg",
   "displayName": "SimpleVg",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "unity": "6000.3",
   "unityRelease": "8f1",
-  "description": "This is a simple plugin implementing basic simple elements,\nsuch as DI, reactive values, installer singletons for different services\n(configs, input, audio management etc.)\nIt also includes basic structure elements for Model View Presenter architectural pattern.",
+  "description": "This is a simple plugin implementing basic simple elements, such as DI, reactive values, installer singletons for different services (configs, input, audio management etc.) It also includes basic structure elements for Model View Presenter architectural pattern.",
   "author": {
     "name": "kuRomek",
     "url": "http://www.github.com/kuRomek",
