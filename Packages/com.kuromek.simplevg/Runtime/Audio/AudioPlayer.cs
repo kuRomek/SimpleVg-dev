@@ -38,6 +38,11 @@ namespace kuRomek.SimpleVG
             _musicAudioSource.outputAudioMixerGroup = _audioMixerGroups[AudioTrack.Music];
         }
 
+        public static float GetVolume(AudioTrack audioTrack)
+        {
+            return _instance.GetVolumeInternal(audioTrack);
+        }
+
         public static void SetVolume(AudioTrack audioTrack, float linearVolume)
         {
             _instance.SetVolumeInternal(audioTrack, Mathf.Clamp01(linearVolume));
@@ -51,6 +56,11 @@ namespace kuRomek.SimpleVG
         public static void PlayMusic(MusicUnit musicUnit)
         {
             _instance.PlayMusicInternal(musicUnit);
+        }
+
+        private float GetVolumeInternal(AudioTrack audioTrack)
+        {
+            return _audioMixer.GetFloat(audioTrack.ToString(), out float value) ? value : -1f;
         }
 
         private void SetVolumeInternal(AudioTrack audioTrack, float volume)
@@ -69,6 +79,10 @@ namespace kuRomek.SimpleVG
                 audioSource.transform.position = value;
                 audioSource.spatialBlend = 1f;
                 audioSource.minDistance = 4f;
+            }
+            else
+            {
+                audioSource.spatialBlend = 0f;
             }
 
             audioSource.PlayOneShot(soundEffect.SoundClip);

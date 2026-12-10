@@ -1,11 +1,25 @@
 {
   "dependencies": {
+    "com.cysharp.memorypack": {
+      "version": "https://github.com/Cysharp/MemoryPack.git?path=src/MemoryPack.Unity/Assets/MemoryPack.Unity",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {},
+      "hash": "239ffa0df2f7ccad63d276457557b49e88acae4b"
+    },
     "com.cysharp.unitask": {
       "version": "https://github.com/Cysharp/UniTask.git?path=src/UniTask/Assets/Plugins/UniTask",
       "depth": 0,
       "source": "git",
       "dependencies": {},
       "hash": "a9e27c03d411d2fca01cc7410c24c97cd77cb539"
+    },
+    "com.github-glitchenzo.nugetforunity": {
+      "version": "https://github.com/GlitchEnzo/NuGetForUnity.git?path=/src/NuGetForUnity",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {},
+      "hash": "4a2d9c8e6a4f0fa50ecb24ec2d14ae588b1951da"
     },
     "com.kuromek.simplevg": {
       "version": "file:com.kuromek.simplevg",
@@ -14,7 +28,9 @@
       "dependencies": {
         "com.cysharp.unitask": "2.5.10",
         "com.unity.inputsystem": "1.18.0",
-        "com.unity.render-pipelines.universal": "17.3.0"
+        "com.unity.render-pipelines.universal": "17.3.0",
+        "com.github-glitchenzo.nugetforunity": "4.5.0",
+        "com.cysharp.memorypack": "1.22.0"
       }
     },
     "com.unity.ai.navigation": {
@@ -234,6 +250,12 @@
         "com.unity.modules.jsonserialize": "1.0.0"
       },
       "url": "https://packages.unity.com"
+    },
+    "nuget-packages": {
+      "version": "file:nuget-packages",
+      "depth": 0,
+      "source": "embedded",
+      "dependencies": {}
     },
     "com.unity.modules.accessibility": {
       "version": "1.0.0",

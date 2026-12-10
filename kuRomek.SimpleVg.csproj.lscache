@@ -1,4 +1,4 @@
-version=2.3
+version=2.4
 
 # This file caches language service data to improve the performance of C# Dev Kit.
 # It is not intended for manual editing. It can safely be deleted and will be
@@ -70,13 +70,20 @@ Packages/com.kuromek.simplevg/Runtime/
   ObjectFactory.cs
   Presenter.cs
   View.cs
- Debug/DebugUtils.cs
  DI/SimpleDI.cs
  Input/InputController.cs
  Misc/
   EventSystemInstaller.cs
   GlobalVolumeInstaller.cs
  Reactive/RV.cs
+ Saves/
+  GameState.cs
+  ICloudSaveProvider.cs
+  ISaveConflictResolver.cs
+  LocalSaveStorage.cs
+  SaveConflictResolution.cs
+  SaveData.cs
+  SaveSettingsData.cs
  Utils/Utils.cs
 Temp/obj/kuRomek.SimpleVg/.NETStandard,Version=v2.1.AssemblyAttributes.cs
 
@@ -360,6 +367,7 @@ Temp/obj/kuRomek.SimpleVg/.NETStandard,Version=v2.1.AssemblyAttributes.cs
   WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll
 Library/
  PackageCache/
+  com.github-glitchenzo.nugetforunity@c04c653231c8/Editor/PluginAPI/NuGetForUnity.PluginAPI.dll
   com.unity.collab-proxy@e566cd3e7623/Lib/Editor/
    log4netPlastic.dll
    Unity.Plastic.Antlr3.Runtime.dll
@@ -383,6 +391,9 @@ Library/
   UniTask.dll
   UnityEditor.UI.dll
   UnityEngine.UI.dll
+Packages/nuget-packages/InstalledPackages/
+ MemoryPack.Core.1.22.0/lib/netstandard2.1/MemoryPack.Core.dll
+ System.Collections.Immutable.6.0.0/lib/netstandard2.0/System.Collections.Immutable.dll
 Temp/bin/Debug/kuRomek.SimpleVg.Input.dll
 
 [analyzerReferences]
@@ -392,6 +403,7 @@ Temp/bin/Debug/kuRomek.SimpleVg.Input.dll
   Unity.Properties.SourceGenerator.dll
   Unity.SourceGenerators.dll
   Unity.UIToolkit.SourceGenerator.dll
+Packages/nuget-packages/InstalledPackages/MemoryPack.Generator.1.22.0/analyzers/dotnet/cs/MemoryPack.Generator.dll
 
 [analyzerConfigFiles]
 ../../.editorconfig

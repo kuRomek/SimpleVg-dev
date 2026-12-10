@@ -1,10 +1,10 @@
 {
   "name": "com.kuromek.simplevg",
   "displayName": "SimpleVg",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "unity": "6000.3",
   "unityRelease": "8f1",
-  "description": "This is a simple plugin implementing basic simple elements, such as DI, reactive values, installer singletons for different services (configs, input, audio management etc.) It also includes basic structure elements for Model View Presenter architectural pattern.",
+  "description": "A lightweight, simple to use Unity plugin with the basic building blocks for a game project",
   "author": {
     "name": "kuRomek",
     "url": "http://www.github.com/kuRomek",
@@ -13,6 +13,8 @@
   "dependencies": {
     "com.cysharp.unitask": "2.5.10",
     "com.unity.inputsystem": "1.18.0",
-    "com.unity.render-pipelines.universal": "17.3.0"
+    "com.unity.render-pipelines.universal": "17.3.0",
+    "com.github-glitchenzo.nugetforunity": "4.5.0",
+    "com.cysharp.memorypack": "1.22.0"
   }
 }

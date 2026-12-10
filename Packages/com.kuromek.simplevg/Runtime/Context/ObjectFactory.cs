@@ -11,7 +11,7 @@ namespace kuRomek.SimpleVG
             _container = container;
         }
 
-        public static T Create<T>(T prefab, Vector3 position, Quaternion rotation = default, Transform parent = null)
+        public static T Create<T>(T prefab, Vector3 position, Quaternion rotation, Transform parent = null)
             where T : MonoBehaviour
         {
             return Inject(Object.Instantiate(prefab, position, rotation, parent));

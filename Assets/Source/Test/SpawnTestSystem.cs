@@ -1,16 +1,25 @@
+using System.Collections.Generic;
 using kuRomek.SimpleVG;
 using UnityEngine;
 
 public class SpawnTestSystem : IUpdatable
 {
-    private int _enemyCountCurrent;
+    private readonly SaveSystem _saveSystem;
+    private readonly List<(int Id, Transform Data)> _enemiesData = new();
+
+    private int _enemyCountCurrent = 0;
     private float _cooldown;
     private float _secondsLeft;
 
-    public SpawnTestSystem(float cooldown)
+    public SpawnTestSystem(float cooldown, SaveSystem saveSystem)
     {
         _cooldown = cooldown;
+        _saveSystem = saveSystem;
         _secondsLeft = cooldown;
+
+        saveSystem.BeforeSave += UpdateTransformsSave;
+
+        LoadSave();
     }
 
     void IUpdatable.Update(float deltaTime)
@@ -27,16 +36,34 @@ public class SpawnTestSystem : IUpdatable
             SpawnEnemy();
     }
 
-    private void SpawnEnemy()
+    private void LoadSave()
     {
-        EnemyView enemyView = ObjectFactory.Create(Configs.Test.EnemyPrefab, default);
+        foreach (var enemy in _saveSystem.CurrentState.Enemies)
+            SpawnEnemy(enemy.Value.Position, enemy.Value.Rotation, true);
+    }
 
-        Enemy enemy = new(enemyView.transform);
+    private void SpawnEnemy(Vector3? position = null, Quaternion? rotation = null, bool silent = false)
+    {
+        Vector3 actualPosition = position == null ? default : (Vector3)position;
+        Quaternion actualRotation = rotation == null ? Quaternion.identity : (Quaternion)rotation;
+
+        EnemyView enemyView = ObjectFactory.Create(Configs.Test.EnemyPrefab, actualPosition, actualRotation);
+
+        Enemy enemy = new(enemyView.transform, ++_enemyCountCurrent);
         EnemyPresenter enemyPresenter = new(enemyView, enemy);
         enemyView.Initialize(enemy, enemyPresenter);
-        AudioPlayer.PlaySoundEffect(Configs.Test.SpawnSound, enemy.Transform.position);
 
-        _enemyCountCurrent++;
+        if (silent == false)
+            AudioPlayer.PlaySoundEffect(Configs.Test.SpawnSound, enemy.Transform.position);
+
+        _enemiesData.Add((_enemyCountCurrent, enemy.Transform));
+
         _secondsLeft = _cooldown;
+    }
+
+    private void UpdateTransformsSave()
+    {
+        foreach (var (Id, Data) in _enemiesData)
+            _saveSystem.SetEnemy(Id, Data.position, Data.rotation);
     }
 }

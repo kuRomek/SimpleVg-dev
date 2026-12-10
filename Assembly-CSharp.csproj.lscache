@@ -1,4 +1,4 @@
-version=2.3
+version=2.4
 
 # This file caches language service data to improve the performance of C# Dev Kit.
 # It is not intended for manual editing. It can safely be deleted and will be
@@ -55,11 +55,21 @@ TemporaryDependencyNodeTargetIdentifier=netstandard2.1
 [sourceFiles]
 Assets/Source/
  Configs/
+  Saves/SavesConfig.cs
   Configs.cs
   ConfigsInstaller.cs
  Context/
   ContextLoader.cs
   Root.cs
+ Debug/DebugUtils.cs
+ Saves/
+  Audio/AudioSettingsPack.cs
+  CloudSaveInstaller.cs
+  EnemyTransformPack.cs
+  GameStatePack.cs
+  LoadButton.cs
+  SaveButton.cs
+  SaveSystem.cs
  Test/
   Enemy.cs
   EnemyPresenter.cs
@@ -348,6 +358,7 @@ Library/
   com.unity.nuget.mono-cecil@ecb9724e46ff/Mono.Cecil.dll
   com.unity.visualscripting@191c0d7e3b69/Runtime/VisualScripting.Flow/Dependencies/NCalc/Unity.VisualScripting.Antlr3.Runtime.dll
  ScriptAssemblies/
+  MemoryPack.Unity.dll
   PPv2URPConverters.dll
   UniTask.Addressables.dll
   UniTask.dll
@@ -408,6 +419,9 @@ Library/
   UnityEditor.UI.Analytics.dll
   UnityEditor.UI.dll
   UnityEngine.UI.dll
+Packages/nuget-packages/InstalledPackages/
+ MemoryPack.Core.1.22.0/lib/netstandard2.1/MemoryPack.Core.dll
+ System.Collections.Immutable.6.0.0/lib/netstandard2.0/System.Collections.Immutable.dll
 Temp/bin/Debug/
  kuRomek.SimpleVg.dll
  kuRomek.SimpleVg.Input.dll
@@ -419,6 +433,7 @@ Temp/bin/Debug/
   Unity.Properties.SourceGenerator.dll
   Unity.SourceGenerators.dll
   Unity.UIToolkit.SourceGenerator.dll
+Packages/nuget-packages/InstalledPackages/MemoryPack.Generator.1.22.0/analyzers/dotnet/cs/MemoryPack.Generator.dll
 
 [analyzerConfigFiles]
 ../../.editorconfig
