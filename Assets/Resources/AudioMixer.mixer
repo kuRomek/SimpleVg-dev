@@ -50,8 +50,6 @@ AudioMixerController:
     name: Music
   - guid: e9ccc3eb9290db6da821b07d5f0469a7
     name: Sounds
-  - guid: 50b26922f3a9c5c1cb44c43980f251b5
-    name: SoundsPitch
   m_AudioMixerGroupViews:
   - guids:
     - 29857d5dc4d7a827db06dd2754893843

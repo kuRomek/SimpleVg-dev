@@ -1,5 +1,5 @@
 using System.Collections.Generic;
-using kuRomek.SimpleVG;
+using kuRomek.SimpleVg;
 using UnityEngine;
 
 public class SpawnTestSystem : IUpdatable
@@ -54,7 +54,7 @@ public class SpawnTestSystem : IUpdatable
         enemyView.Initialize(enemy, enemyPresenter);
 
         if (silent == false)
-            AudioPlayer.PlaySoundEffect(Configs.Test.SpawnSound, enemy.Transform.position);
+            AudioPlayer.PlaySoundEffect(AudioTrack.Sounds, Configs.Test.SpawnSound, enemy.Transform.position);
 
         _enemiesData.Add((_enemyCountCurrent, enemy.Transform));
 

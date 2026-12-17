@@ -3541,7 +3541,6 @@ MonoBehaviour:
   - SoundClip: {fileID: 8300000, guid: cb442afef87c5758b9088eb30ab31f58, type: 3}
     PitchRange: {x: 0.9, y: 1.1}
     Volume: 1
-  _audioSettingsSaveId: audio_settings
 --- !u!114 &1861298328
 MonoBehaviour:
   m_ObjectHideFlags: 0

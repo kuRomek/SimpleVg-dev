@@ -1,4 +1,4 @@
-using kuRomek.SimpleVG;
+using kuRomek.SimpleVg;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -9,7 +9,6 @@ public class DebugUtils : MonoBehaviour
     [SerializeField] private Slider _soundsVolume;
     [SerializeField] private MusicUnit _musicUnit;
     [SerializeField] private SoundUnit[] _soundUnits;
-    [SerializeField] private string _audioSettingsSaveId;
 
     private float _soundCooldown = 0.5f;
     private float _timeLeft = 0f;
@@ -43,7 +42,7 @@ public class DebugUtils : MonoBehaviour
         _musicVolume.onValueChanged.AddListener(OnMusicVolumeChanged);
         _soundsVolume.onValueChanged.AddListener(OnSoundVolumeChanged);
 
-        AudioPlayer.PlayMusic(_musicUnit);
+        AudioPlayer.PlayMusic(AudioTrack.Music, _musicUnit);
     }
 
     private void OnMasterVolumeChanged(float value)
@@ -91,7 +90,7 @@ public class DebugUtils : MonoBehaviour
     {
         if (_timeLeft <= 0f)
         {
-            AudioPlayer.PlaySoundEffect(_soundUnits[Random.Range(0, _soundUnits.Length)], Vector3.zero);
+            AudioPlayer.PlaySoundEffect(AudioTrack.Sounds, _soundUnits[Random.Range(0, _soundUnits.Length)], Vector3.zero);
             _timeLeft = _soundCooldown;
         }
     }

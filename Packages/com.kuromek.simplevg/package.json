@@ -1,7 +1,7 @@
 {
   "name": "com.kuromek.simplevg",
   "displayName": "SimpleVg",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "unity": "6000.3",
   "unityRelease": "8f1",
   "description": "A lightweight, simple to use Unity plugin with the basic building blocks for a game project",

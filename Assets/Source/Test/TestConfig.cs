@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace kuRomek.SimpleVG
+namespace kuRomek.SimpleVg
 {
     [CreateAssetMenu(fileName = "Test", menuName = "Configs/Test")]
     public class TestConfig : ScriptableObject

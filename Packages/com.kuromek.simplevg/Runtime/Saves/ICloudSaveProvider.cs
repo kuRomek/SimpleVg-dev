@@ -1,6 +1,6 @@
 using Cysharp.Threading.Tasks;
 
-namespace kuRomek.SimpleVG
+namespace kuRomek.SimpleVg
 {
     public interface ICloudSaveProvider
     {

@@ -2,16 +2,16 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Audio;
 
-namespace kuRomek.SimpleVG
+namespace kuRomek.SimpleVg
 {
-    public class AudioSourcePool : MonoBehaviour
+    public class AudioSourcePool : MonoBehaviour, IAudioSourceUnit
     {
         [SerializeField] private int _initialSourcesCount = 16;
 
         private AudioMixerGroup _audioMixerGroup;
         private List<AudioSource> _availableSources;
 
-        public void Initialize(AudioMixerGroup audioMixer)
+        void IAudioSourceUnit.Initialize(AudioMixerGroup audioMixer)
         {
             _audioMixerGroup = audioMixer;
 
@@ -21,7 +21,7 @@ namespace kuRomek.SimpleVG
                 _availableSources.Add(CreateAudioSource());
         }
 
-        public AudioSource Get()
+        AudioSource IAudioSourceUnit.Get()
         {
             AudioSource audioSource;
 

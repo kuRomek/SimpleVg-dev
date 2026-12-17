@@ -2,7 +2,7 @@ using System.IO;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
 
-namespace kuRomek.SimpleVG
+namespace kuRomek.SimpleVg
 {
     public class LocalSaveStorage
     {

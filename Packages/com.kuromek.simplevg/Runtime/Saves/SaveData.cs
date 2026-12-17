@@ -1,6 +1,6 @@
 using MemoryPack;
 
-namespace kuRomek.SimpleVG
+namespace kuRomek.SimpleVg
 {
     [MemoryPackable]
     public partial class SaveData<T>

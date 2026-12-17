@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Cysharp.Threading.Tasks;
-using kuRomek.SimpleVG;
+using kuRomek.SimpleVg;
 using UnityEngine;
 
 public class SaveSystem

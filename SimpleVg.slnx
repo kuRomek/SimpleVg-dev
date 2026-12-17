@@ -1,5 +1,15 @@
 ﻿<Solution>
+  <Project Path="UniTask.csproj" />
   <Project Path="Assembly-CSharp.csproj" />
   <Project Path="kuRomek.SimpleVg.csproj" />
+  <Project Path="UniTask.Linq.csproj" />
+  <Project Path="Zed.Unity.Editor.csproj" />
+  <Project Path="NuGetForUnity.csproj" />
+  <Project Path="UniTask.TextMeshPro.csproj" />
+  <Project Path="MemoryPack.Unity.csproj" />
   <Project Path="kuRomek.SimpleVg.Input.csproj" />
+  <Project Path="UniTask.Editor.csproj" />
+  <Project Path="kuRomek.SimpleVg.Audio.csproj" />
+  <Project Path="UniTask.Addressables.csproj" />
+  <Project Path="UniTask.DOTween.csproj" />
 </Solution>

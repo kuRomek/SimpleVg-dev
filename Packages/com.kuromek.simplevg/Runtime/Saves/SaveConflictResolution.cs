@@ -1,4 +1,4 @@
-namespace kuRomek.SimpleVG
+namespace kuRomek.SimpleVg
 {
     public enum SaveConflictResolution
     {

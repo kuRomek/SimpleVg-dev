@@ -4,7 +4,7 @@ using Cysharp.Threading.Tasks;
 using MemoryPack;
 using UnityEngine;
 
-namespace kuRomek.SimpleVG
+namespace kuRomek.SimpleVg
 {
     public class GameState : Installer
     {

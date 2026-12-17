@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace kuRomek.SimpleVG
+namespace kuRomek.SimpleVg
 {
     public class InputController : Installer
     {

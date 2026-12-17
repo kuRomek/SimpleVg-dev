@@ -1,4 +1,4 @@
-using kuRomek.SimpleVG;
+using kuRomek.SimpleVg;
 
 public class EnemyPresenter : Presenter
 {

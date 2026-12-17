@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace kuRomek.SimpleVG
+namespace kuRomek.SimpleVg
 {
     [Serializable]
     public struct SoundUnit

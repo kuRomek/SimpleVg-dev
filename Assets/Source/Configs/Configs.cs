@@ -1,4 +1,4 @@
-using kuRomek.SimpleVG;
+using kuRomek.SimpleVg;
 using UnityEngine;
 
 public static class Configs

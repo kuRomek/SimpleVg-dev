@@ -3,18 +3,20 @@ using Cysharp.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.Audio;
 
-namespace kuRomek.SimpleVG
+namespace kuRomek.SimpleVg
 {
     public class AudioPlayer : Installer
     {
-        private const string AudioResourcesPath = "Audio";
+        private const string AudioMixerPath = "AudioMixer";
+        private const string AudioConfigPath = "Audio";
 
-        [SerializeField] private AudioSourcePool _soundAudioSourcePool;
-        [SerializeField] private AudioSource _musicAudioSource;
+        [SerializeField] private AudioSourcePool _audioSourcePoolPrefab;
+        [SerializeField] private SingleAudioSource _singleAudioSourcePrefab;
 
         private static AudioPlayer _instance;
+
         private AudioMixer _audioMixer;
-        private Dictionary<AudioTrack, AudioMixerGroup> _audioMixerGroups = new();
+        private Dictionary<AudioTrack, IAudioSourceUnit> _audioSources = new();
 
         protected override void Install()
         {
@@ -28,14 +30,38 @@ namespace kuRomek.SimpleVG
 
             _instance.gameObject.name = nameof(AudioPlayer);
 
-            _audioMixer = Resources.Load<AudioMixer>(AudioResourcesPath + "/AudioMixer");
+            var config = Resources.Load<AudioConfig>(AudioConfigPath);
+            _audioMixer = Resources.Load<AudioMixer>(AudioMixerPath);
 
-            foreach (var group in _audioMixer.FindMatchingGroups(""))
-                if (System.Enum.TryParse(group.name, out AudioTrack audioTrack))
-                    _audioMixerGroups[audioTrack] = group;
+            if (config == null || _audioMixer == null)
+            {
+                throw new System.NullReferenceException($"{nameof(AudioConfig)} or {nameof(AudioMixer)} could not be" +
+                    "found in Resources. Possibly haven't imported Context.unitypackage");
+            }
 
-            _soundAudioSourcePool.Initialize(_audioMixerGroups[AudioTrack.Sounds]);
-            _musicAudioSource.outputAudioMixerGroup = _audioMixerGroups[AudioTrack.Music];
+            foreach (var data in config.AudioTracksData)
+            {
+                AudioMixerGroup[] groups = _audioMixer.FindMatchingGroups(data.Track.ToString());
+
+                if (groups.Length == 1)
+                {
+                    IAudioSourceUnit audioSourceUnit;
+
+                    if (data.SingleSource)
+                        audioSourceUnit = Instantiate(_singleAudioSourcePrefab, transform);
+                    else
+                        audioSourceUnit = Instantiate(_audioSourcePoolPrefab, transform);
+
+                    audioSourceUnit.Initialize(groups[0]);
+                    _audioSources[data.Track] = audioSourceUnit;
+                }
+                else
+                {
+                    throw new System.FormatException("Config file doesn't match audio mixer groups. Each track name " +
+                        "have to be exactly the same as audio mixer group name, and one name cannot be substring of " +
+                        "other.");
+                }
+            }
         }
 
         public static float GetVolume(AudioTrack audioTrack)
@@ -48,29 +74,35 @@ namespace kuRomek.SimpleVG
             _instance.SetVolumeInternal(audioTrack, Mathf.Clamp01(linearVolume));
         }
 
-        public static void PlaySoundEffect(SoundUnit soundEffect, Vector3? position = null)
+        public static void PlaySoundEffect(AudioTrack track, SoundUnit soundEffect, Vector3? position = null)
         {
-            _instance.PlaySoundEffectInternal(soundEffect, position).Forget();
+            _instance.PlaySoundEffectInternal(track, soundEffect, position).Forget();
         }
 
-        public static void PlayMusic(MusicUnit musicUnit)
+        public static void PlayMusic(AudioTrack track, MusicUnit musicUnit)
         {
-            _instance.PlayMusicInternal(musicUnit);
+            _instance.PlayMusicInternal(track, musicUnit);
         }
 
         private float GetVolumeInternal(AudioTrack audioTrack)
         {
-            return _audioMixer.GetFloat(audioTrack.ToString(), out float value) ? value : -1f;
+            if (_audioMixer.GetFloat(audioTrack.ToString(), out float value))
+                return value;
+            else
+                throw new System.Exception("The exposed volume parameter's name have to match exactly audio mixer " +
+                    "group name.");
         }
 
         private void SetVolumeInternal(AudioTrack audioTrack, float volume)
         {
-            _audioMixer.SetFloat(audioTrack.ToString(), volume == 0f ? -80f : Mathf.Log10(volume) * 20f);
+            if (_audioMixer.SetFloat(audioTrack.ToString(), volume == 0f ? -80f : Mathf.Log10(volume) * 20f) == false)
+                throw new System.Exception("The exposed volume parameter's name have to match exactly audio mixer " +
+                    "group name.");
         }
 
-        private async UniTaskVoid PlaySoundEffectInternal(SoundUnit soundEffect, Vector3? position = null)
+        private async UniTaskVoid PlaySoundEffectInternal(AudioTrack track, SoundUnit soundEffect, Vector3? position = null)
         {
-            AudioSource audioSource = _soundAudioSourcePool.Get();
+            AudioSource audioSource = _audioSources[track].Get();
             audioSource.volume = soundEffect.Volume;
             audioSource.pitch = Random.Range(soundEffect.PitchRange.x, soundEffect.PitchRange.y);
 
@@ -90,15 +122,16 @@ namespace kuRomek.SimpleVG
             await UniTask.WaitWhile(() => audioSource != null && audioSource.isPlaying);
 
             if (audioSource != null)
-                _soundAudioSourcePool.Release(audioSource);
+                _audioSourcePoolPrefab.Release(audioSource);
         }
 
-        private void PlayMusicInternal(MusicUnit musicUnit)
+        private void PlayMusicInternal(AudioTrack track, MusicUnit musicUnit)
         {
-            _musicAudioSource.Stop();
-            _musicAudioSource.clip = musicUnit.Clip;
-            _musicAudioSource.Play();
-        }
+            AudioSource audioSource = _audioSources[track].Get();
 
+            audioSource.Stop();
+            audioSource.clip = musicUnit.Clip;
+            audioSource.Play();
+        }
     }
 }

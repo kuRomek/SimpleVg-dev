@@ -1,5 +1,5 @@
 using UnityEngine;
-using kuRomek.SimpleVG;
+using kuRomek.SimpleVg;
 
 public partial class ConfigsInstaller : Installer
 {

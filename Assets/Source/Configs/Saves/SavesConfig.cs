@@ -1,4 +1,4 @@
-using kuRomek.SimpleVG;
+using kuRomek.SimpleVg;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "Saves", menuName = "Configs/Saves")]

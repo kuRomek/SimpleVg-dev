@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Reflection;
 
-namespace kuRomek.SimpleVG
+namespace kuRomek.SimpleVg
 {
     public class SimpleDI
     {

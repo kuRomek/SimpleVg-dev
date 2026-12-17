@@ -1,6 +1,6 @@
 using System;
 
-namespace kuRomek.SimpleVG
+namespace kuRomek.SimpleVg
 {
     public class RV<T>
     {
