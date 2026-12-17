@@ -48,9 +48,17 @@ namespace kuRomek.SimpleVg
                     IAudioSourceUnit audioSourceUnit;
 
                     if (data.SingleSource)
-                        audioSourceUnit = Instantiate(_singleAudioSourcePrefab, transform);
+                    {
+                        var source = Instantiate(_singleAudioSourcePrefab, transform);
+                        source.gameObject.name = data.Track.ToString() + "Source";
+                        audioSourceUnit = source;
+                    }
                     else
-                        audioSourceUnit = Instantiate(_audioSourcePoolPrefab, transform);
+                    {
+                        var source = Instantiate(_audioSourcePoolPrefab, transform);
+                        source.gameObject.name = data.Track.ToString() + "Source";
+                        audioSourceUnit = source;
+                    }
 
                     audioSourceUnit.Initialize(groups[0]);
                     _audioSources[data.Track] = audioSourceUnit;
@@ -121,8 +129,8 @@ namespace kuRomek.SimpleVg
 
             await UniTask.WaitWhile(() => audioSource != null && audioSource.isPlaying);
 
-            if (audioSource != null)
-                _audioSourcePoolPrefab.Release(audioSource);
+            if (_audioSources[track] is AudioSourcePool pool && audioSource != null)
+                pool.Release(audioSource);
         }
 
         private void PlayMusicInternal(AudioTrack track, MusicUnit musicUnit)
